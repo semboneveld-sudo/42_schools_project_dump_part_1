@@ -1,0 +1,119 @@
+
+
+Push swap notes n shit
+
+
+okay so here is the idea / problem
+
+#######################################
+move_cnt updater is wrong
+#######################################
+
+its not really showing the right values, need it to
+make the right next decision yk
+
+need to fix this next
+
+
+its aight we dont need to think about this its irrelevent
+
+
+#######################################
+paralel array rotations problems 
+#######################################
+we have our *stack_a at the start has every input 
+2 5 7 9 1 6 8 3 4 10
+0 0 0 1 0 0 1 0 1 0
+with our *keep running paralel
+
+rotating each one with the swap is fine,
+same cant be said for *move_db
+
+so we need to think about that
+
+! probably only update move db after we push something so we can continuesly find the cheapest index and like work from there
+!! keep can treat air (-1) as 0 aswel which is fire ngl
+
+
+pretty sure we talked this problem so yeah lets goo
+
+
+#######################################
+sorting array thoughts
+#######################################
+okay so we check each number for their value in keep
+if its 0 we continue (we need to keep 1 in yk)
+
+we find the best possible place to start
+	-> might be using the cheapest index / *move_db info
+
+and then we get that and push it to b
+
+then we can decide if its cheaper to
+a. put it back in the correct location
+	-> with the help of *solved ofc
+b. get a new integer, with keep 0, and push it to b aswell
+	-> i think this would place it ontop of the previous value ofc
+c. 
+
+also updating the size is easy as fuck,
+at the start size_a = inpcnt
+and stack_b = 0
+
+! dont forget to make sa and sb (swap top 2 elements)
+and find out when to use it well yk
+
+but the sizes only change when we push to b for example
+with pb
+size_a 10 > 9
+size_b 0 > 1
+
+easy
+
+need to think about this more
+
+okay step 1 get the cheapest index blah blah blah to b to start
+	-> make an array that gives me the order of what to push in what order too stack b yk, to make it the most effecient
+		also make sure to check keep yk
+
+so yeah we push all that shit to stack_b
+
+then the rebuilding phase
+fire
+
+
+
+#######################################
+post-sort log optimizations
+#######################################
+need to make a translator that recognizes
+paterns
+	-> need to make sure that like pa & pb or ra & rb happen right after eachother
+	makes it easier yk
+
+
+not here yet
+
+#######################################
+air treatment thoughts
+#######################################
+if we force all the air to the bottom
+we need to update size of a & b ofcourse, which i think our functions does
+	-> need to chekc that ofcourse
+	
+but pushing is gonna be alot easier if we force the air to be at the bottom i guess
+
+!we push b downwards, dont need to run the update size functions at all tbh
+
+dont need to push air downwards tbh, we just replace last real value with -1
+
+++++++++++++++++++++++++++++++++++++++
+To-do-list
+++++++++++++++++++++++++++++++++++++++
+make an input checker yk
+	-> also need to correct ints->inp_count
+make sure everything has a malloc checker
+change all the fucking printf's to my own printf
+need to make a translator
+	-> that also recognizes paterns like 1 (ra) & 3 (rb) after eachother should be rr (double upwards rotation)
+
